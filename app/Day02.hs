@@ -1,7 +1,5 @@
 module Day02 where
 
-import Debug.Trace
-
 main :: IO ()
 main = do
   content <- readFile "inputs/day02.txt"
@@ -19,7 +17,7 @@ leterPosition 'y' = 3
 leterPosition 'g' = 4
 leterPosition 'b' = 5
 leterPosition 'v' = 6
-leterPosition _ = -666666
+leterPosition _ = error "incorrect input"
 
 resolve1 :: [(Char, Int)] -> Int
 resolve1 [] = 0
@@ -27,7 +25,7 @@ resolve1 xs = move (map snd xs) 1 0
 
 move :: [Int] -> Int -> Int -> Int
 move [] _ steps = steps
-move (p:ps) current steps = trace (show steps) $ move ps p (steps + distance current p)
+move (p:ps) current steps = move ps p (steps + distance current p)
 
 distance :: Int -> Int -> Int
 distance current next
@@ -35,5 +33,9 @@ distance current next
   | otherwise = 6 + pre_d
   where pre_d = next - current
 
+-- If we have all the leters, the aritmethic is enoght
+-- 25 - 5 for each step from leter to leter
+-- 6 - the initial jump
+-- 6 - for each jump to the letter to the same letter
 resolve2 :: [(Char, Int)] -> Int
-resolve2 _ = 0
+resolve2 xs = 25 + 6 + 6 * (length xs - 6)
